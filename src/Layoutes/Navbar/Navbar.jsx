@@ -46,6 +46,9 @@ const Navbar = () => {
               <div id="nav_div">
                 <Dropdown title={t("language")} id="dropdown">
                   <Dropdown.Item>
+                    <p onClick={() => changelanguage("en")}>English</p>
+                  </Dropdown.Item>
+                  <Dropdown.Item>
                     <p onClick={() => changelanguage("ru")}>Russian</p>
                   </Dropdown.Item>
                   <Dropdown.Item>
@@ -79,6 +82,9 @@ const Navbar = () => {
                 <ul id="drawer_ul">
                   <div id="nav_div" className="drawer_lang">
                     <Dropdown title={t("language")} id="dropdown">
+                      <Dropdown.Item>
+                        <p onClick={() => changelanguage("en")}>English</p>
+                      </Dropdown.Item>
                       <Dropdown.Item>
                         <p onClick={() => changelanguage("ru")}>Russian</p>
                       </Dropdown.Item>
