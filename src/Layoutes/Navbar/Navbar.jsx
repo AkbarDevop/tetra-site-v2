@@ -45,16 +45,9 @@ const Navbar = () => {
             <div id="nav_div2">
               <div id="nav_div">
                 <Dropdown title={t("language")} id="dropdown">
-                  <Dropdown.Item>
-                    <p onClick={() => changelanguage("en")}>English</p>
-                  </Dropdown.Item>
-                  <Dropdown.Item>
-                    <p onClick={() => changelanguage("ru")}>Russian</p>
-                  </Dropdown.Item>
-                  <Dropdown.Item>
-                    {" "}
-                    <p onClick={() => changelanguage("uz")}>Uzbek</p>
-                  </Dropdown.Item>
+                  <Dropdown.Item onSelect={() => changelanguage("en")}>English</Dropdown.Item>
+                  <Dropdown.Item onSelect={() => changelanguage("ru")}>Russian</Dropdown.Item>
+                  <Dropdown.Item onSelect={() => changelanguage("uz")}>Uzbek</Dropdown.Item>
                 </Dropdown>
               </div>
             </div>
@@ -82,16 +75,9 @@ const Navbar = () => {
                 <ul id="drawer_ul">
                   <div id="nav_div" className="drawer_lang">
                     <Dropdown title={t("language")} id="dropdown">
-                      <Dropdown.Item>
-                        <p onClick={() => changelanguage("en")}>English</p>
-                      </Dropdown.Item>
-                      <Dropdown.Item>
-                        <p onClick={() => changelanguage("ru")}>Russian</p>
-                      </Dropdown.Item>
-                      <Dropdown.Item>
-                        {" "}
-                        <p onClick={() => changelanguage("uz")}>Uzbek</p>
-                      </Dropdown.Item>
+                      <Dropdown.Item onSelect={() => changelanguage("en")}>English</Dropdown.Item>
+                      <Dropdown.Item onSelect={() => changelanguage("ru")}>Russian</Dropdown.Item>
+                      <Dropdown.Item onSelect={() => changelanguage("uz")}>Uzbek</Dropdown.Item>
                     </Dropdown>
                   </div>
                   <Link to="/">

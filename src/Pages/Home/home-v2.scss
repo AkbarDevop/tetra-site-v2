@@ -1,0 +1,303 @@
+/* Tetra NB Textile — v2 home */
+
+$accent: #0088cc;   /* Telegram-ish blue — deliberate: the CTA goes to TG */
+$accent-dk: #006ba3;
+$ink: #0f1115;
+$ink-soft: #2a2f3a;
+$muted: #6b7280;
+$bg: #ffffff;
+$bg-soft: #f6f7f9;
+$border: #e6e8ec;
+
+@mixin container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.home-v2 {
+  color: $ink;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  .container { @include container; }
+
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
+    color: $ink;
+    font-weight: 700;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    white-space: nowrap;
+
+    .arrow { transition: transform 0.15s ease; }
+    &:hover .arrow { transform: translateX(3px); }
+  }
+  .btn-primary {
+    background: $accent;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba($accent, 0.28);
+    &:hover { background: $accent-dk; }
+  }
+  .btn-ghost {
+    background: transparent;
+    color: $ink;
+    border-color: $border;
+    &:hover { background: $bg-soft; }
+  }
+  .btn-small { padding: 9px 14px; font-size: 14px; background: #fff; border: 1px solid $border; color: $ink;
+    &:hover { background: $accent; color: #fff; border-color: $accent; } }
+  .btn-large { padding: 16px 28px; font-size: 17px; }
+
+  /* ---------- hero ---------- */
+  .hero-v2 {
+    position: relative;
+    overflow: hidden;
+    background: $bg;
+    padding: 96px 0 80px;
+    border-bottom: 1px solid $border;
+    isolation: isolate;
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(6px) saturate(1.05);
+      transform: scale(1.08);
+      opacity: 0.35;
+      z-index: -2;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 80% -10%, rgba($accent, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 0% 100%, rgba($ink, 0.12) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(#fff, 0.82) 0%, rgba(#fff, 0.92) 100%);
+    }
+
+    .hero-inner {
+      @include container;
+      max-width: 920px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-title {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.08;
+      margin: 0 0 20px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: $muted;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 720px;
+      margin: 0 auto;
+
+      > div {
+        padding: 20px;
+        background: #fff;
+        border: 1px solid $border;
+        border-radius: 14px;
+        text-align: center;
+
+        strong {
+          display: block;
+          font-size: 32px;
+          font-weight: 700;
+          color: $ink;
+          margin-bottom: 4px;
+        }
+        span {
+          color: $muted;
+          font-size: 13px;
+          line-height: 1.35;
+          display: block;
+        }
+      }
+    }
+  }
+
+  /* ---------- catalog ---------- */
+  .catalog-v2 {
+    padding: 88px 0;
+    background: $bg-soft;
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      margin: 0 0 8px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: $muted;
+      margin: 0 auto 40px;
+      max-width: 620px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .fabric-card {
+      background: #fff;
+      border: 1px solid $border;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba($ink, 0.06);
+      }
+
+      .fabric-media {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: $bg-soft;
+
+        img {
+          width: 100%; height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      }
+      .fabric-body {
+        padding: 18px 18px 20px;
+        display: flex; flex-direction: column; gap: 10px;
+        flex: 1;
+
+        h3 {
+          margin: 0;
+          font-size: 20px;
+        }
+        p {
+          margin: 0;
+          color: $muted;
+          font-size: 14px;
+          line-height: 1.5;
+          flex: 1;
+        }
+        .btn { align-self: flex-start; margin-top: 6px; }
+      }
+    }
+  }
+
+  /* ---------- why ---------- */
+  .why-v2 {
+    padding: 88px 0;
+    background: $bg;
+
+    h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      margin: 0 0 40px;
+      text-align: center;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      padding: 28px 24px;
+      border: 1px solid $border;
+      border-radius: 14px;
+      background: #fff;
+
+      .why-badge {
+        display: inline-flex;
+        align-items: center; justify-content: center;
+        min-width: 40px; height: 40px;
+        border-radius: 10px;
+        background: rgba($accent, 0.08);
+        color: $accent;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 16px;
+        padding: 0 10px;
+      }
+      h3 { margin: 0 0 8px; font-size: 18px; }
+      p  { margin: 0; color: $muted; line-height: 1.55; font-size: 14.5px; }
+    }
+  }
+
+  /* ---------- final cta ---------- */
+  .final-cta {
+    padding: 80px 0;
+    background: linear-gradient(180deg, $ink 0%, #1c2230 100%);
+    color: #fff;
+    text-align: center;
+
+    h2 {
+      color: #fff;
+      font-size: clamp(24px, 3.2vw, 34px);
+      margin: 0 0 10px;
+    }
+    p {
+      color: rgba(#fff, 0.72);
+      margin: 0 auto 28px;
+      max-width: 560px;
+      font-size: 16px;
+    }
+    .btn-primary { background: $accent; &:hover { background: #00a0e9; } }
+  }
+
+  /* ---------- floating TG ---------- */
+  .tg-float {
+    position: fixed;
+    right: 20px; bottom: 20px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: $accent;
+    color: #fff;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba($accent, 0.45);
+    transition: transform 0.12s ease;
+    z-index: 1000;
+
+    &:hover { transform: scale(1.06); background: $accent-dk; }
+    svg { margin-left: -2px; }
+  }
+
+  @media (max-width: 520px) {
+    .hero-v2 { padding: 64px 0 56px; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .catalog-v2, .why-v2 { padding: 64px 0; }
+    .final-cta { padding: 64px 0; }
+  }
+}
